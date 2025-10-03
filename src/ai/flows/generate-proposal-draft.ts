@@ -33,10 +33,11 @@ const prompt = ai.definePrompt({
   prompt: `You are a professional proposal writer. Generate a proposal draft based on the following job description and knowledge base.
 
 Job Description: {{{jobDescription}}}
-
+{{#if knowledgeBase}}
 Knowledge Base: {{{knowledgeBase}}}
+{{/if}}
 
-Proposal Draft:`, // Removed JSON instruction
+Proposal Draft:`,
 });
 
 const generateProposalDraftFlow = ai.defineFlow(
