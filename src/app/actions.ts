@@ -1,7 +1,6 @@
 'use server';
 
 import { generateProposalDraft } from '@/ai/flows/generate-proposal-draft';
-import { suggestProfileImage } from '@/ai/flows/suggest-profile-image';
 import { suggestSkillsAndKeywords } from '@/ai/flows/suggest-skills-and-keywords';
 import { summarizeClientNeeds } from '@/ai/flows/summarize-client-needs';
 import type { GenerateProposalResult } from '@/lib/types';
@@ -14,18 +13,16 @@ export async function generateProposal(
   }
 
   try {
-    const [summaryRes, draftRes, skillsRes, imageRes] = await Promise.all([
+    const [summaryRes, draftRes, skillsRes] = await Promise.all([
       summarizeClientNeeds({ jobDescription }),
       generateProposalDraft({ jobDescription }),
       suggestSkillsAndKeywords({ jobDescription }),
-      suggestProfileImage(jobDescription),
     ]);
 
     const result: GenerateProposalResult = {
       summary: summaryRes.summary,
       draft: draftRes.proposalDraft,
       skills: skillsRes.skillsAndKeywords,
-      imageSuggestion: imageRes,
     };
 
     return { data: result, error: null };

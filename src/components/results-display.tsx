@@ -13,7 +13,6 @@ import {
   FileText,
   Lightbulb,
   Sparkles,
-  Image as ImageIcon,
   Wand2,
 } from 'lucide-react';
 
@@ -86,19 +85,6 @@ export function ResultsDisplay({ results, isLoading }: ResultsDisplayProps) {
               {skill}
             </Badge>
           ))}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <div className="flex items-center gap-3">
-            <ImageIcon className="w-6 h-6 text-primary" />
-            <CardTitle>Profile Image Suggestion</CardTitle>
-          </div>
-          <CopyButton textToCopy={results.imageSuggestion} />
-        </CardHeader>
-        <CardContent>
-          <p>{results.imageSuggestion}</p>
         </CardContent>
       </Card>
     </div>
