@@ -40,6 +40,6 @@ const suggestProfileImageFlow = ai.defineFlow(
   },
   async input => {
     const {text} = await prompt(input);
-    return text!;
+    return text ?? '';
   }
 );
